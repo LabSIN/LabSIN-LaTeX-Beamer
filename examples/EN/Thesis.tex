@@ -1,0 +1,53 @@
+\begin{dedicatoria} % 2.2.1.4 Dedicatória (Optional)
+This work is dedicated to my family.
+\end{dedicatoria}
+
+\begin{agradecimentos} % 2.2.1.5 Agradecimentos (Optional)
+I would like to thank \labSIN, \labMASSA, and UFSC.
+\end{agradecimentos}
+
+\begin{resumo}{Numerical Simulation. Mass Transfer. \LaTeX}
+    \noindent This is the Portuguese abstract of your work (\textit{Resumo}). According to ABNT standards, it is a mandatory element. It consists of a concise presentation of the document's content and should not exceed 500 words. Summarize the motivation, researched topics, obtained results, and main conclusions. Do not use paragraph indentation here.
+\end{resumo}
+
+\begin{abstractenv}{Numerical Simulation. Mass Transfer. \LaTeX}
+    \noindent This is the English abstract of your work. It is also a mandatory element, with a maximum of 500 words. The formatting rules are identical to the Portuguese abstract.
+\end{abstractenv}
+
+% Automatically generates the List of Figures, List of Tables, and TOC
+\makelists
+
+\textual
+
+% ======================================================================
+% TEXTUAL ELEMENTS
+% ======================================================================
+\clearpage
+\pagestyle{plain} % Turns page numbers back on
+
+\input{examples/EN/01_Introduction}
+\input{examples/EN/02_Literature_Review}
+\input{examples/EN/03_Methodology}
+\input{examples/EN/04_Results}
+
+\chapter{Conclusions}
+\par This is the final part of the text where you present your concluding remarks. Summarize the obtained data and make a compact synthesis of your conclusions.
+
+\section{Suggestions for Future Work}
+
+\par Detail possible improvements, new analyses or extensions/advancements of the work.
+
+% ======================================================================
+% POST-TEXTUAL ELEMENTS
+% ======================================================================
+\printbibliography
+
+% 2.2.3.3 Apêndices (Optional)
+\startapendices
+\chapter{Title of the First Appendix}
+\par This section contains text or documents elaborated by the author to complement the main text.
+
+% 2.2.3.4 Anexos (Optional)
+\startanexos
+\chapter{Title of the First Annex}
+\par This section contains text or documents not elaborated by the author, serving as foundation, proof, or illustration.

@@ -1,0 +1,71 @@
+\makeatletter
+\def\input@path{{lslm/}}
+\makeatother
+\documentclass[english, portrait]{lslmposter}
+
+\input{examples/glossary}
+
+% Define the global metadata
+\title{\labSIN \& \labMASSA Template Guide}
+\author{Author Name}
+\institute{Universidade Federal de Santa Catarina}
+
+\begin{document}
+\begin{frame}[t]
+    \begin{columns}[t]
+    % ==========================================
+    % LEFT COLUMN
+    % ==========================================
+    \begin{column}{0.48\textwidth}
+    
+    \begin{block}{Welcome to \LaTeX}
+        \input{examples/PT/welcomeToLaTeX}
+    \end{block}
+    
+    \begin{block}{Structuring Your Layout}
+        \input{examples/PT/structuringYourLayout}
+    \end{block}
+
+    \begin{block}{Citing Literature}
+        \input{examples/PT/citingLiterature}
+    \end{block}
+
+    \begin{block}{Smart Quotations}
+        \input{examples/PT/smartQuotations}
+    \end{block}
+    
+    \begin{block}{Smart Cross-Referencing \& Equations}
+        \input{examples/PT/smartCrossReferencingAndEquations}
+    \end{block}
+    
+    \end{column}
+    % ==========================================
+    % RIGHT COLUMN
+    % ==========================================
+    \begin{column}{0.48\textwidth}
+
+    \begin{block}{Formatting Numbers and Tables}
+        \input{examples/PT/formattingNumbersAndTables}
+        \input{examples/PT/exampleTable}
+    \end{block}
+    
+    \begin{block}{Adding Figures}
+        \input{examples/PT/addingFigures}
+        \input{examples/PT/exampleFigure}
+    \end{block}
+    
+    \begin{block}{Getting Help}
+    \Cref{re:MethaneCombustion} demonstrates a standard chemical reaction, the combustion of methane:
+%
+\begin{reaction}\label{re:MethaneCombustion}
+  CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)
+\end{reaction}
+        \input{examples/PT/gettingHelp}
+    \end{block}
+
+    \makeReferencesBlock
+    
+    \end{column}
+    \end{columns}
+\end{frame}
+\end{document}

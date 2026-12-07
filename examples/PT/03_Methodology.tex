@@ -1,0 +1,77 @@
+\chapter{Metodologia}
+
+\par Neste capítulo, você deve descrever os materiais, métodos, procedimentos experimentais, modelos matemáticos, simulações ou métodos analíticos que serão usados em sua tese.
+
+\par Neste documento de exemplo, as seções a seguir contêm alguns exemplos de como formatar equações matemáticas e números, bem como exibir figuras e tabelas.
+
+\section{Matemática, Figuras e Tabelas}
+
+\subsection{Referências Cruzadas Inteligentes e Equações}
+\input{examples/PT/smartCrossReferencingAndEquations}
+
+\subsection{Formatando Números e Tabelas}
+\input{examples/PT/formattingNumbersAndTables}
+\input{examples/PT/exampleTable}
+
+\par Para ver como esses comandos estruturam uma tabela, aqui está o código usado para gerar a \cref{tab:params}:
+%
+\begin{verbatim}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l c r}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} \\
+        \midrule
+        Número de Reynolds & $Re$ & \SI{10000}{} \\
+        Velocidade da luz & $c$ & \SI{299792458}{\meter\per\second} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Tabela de exemplo de parâmetros.}
+    \label{tab:params}
+\end{table}
+\end{verbatim}
+
+\section{Dados e Figuras}
+
+\subsection{Adicionando Figuras}
+\input{examples/PT/addingFigures}
+\input{examples/PT/exampleFigure}
+
+\par Para inserir a \cref{fig:placeholder}, use:
+%
+\begin{verbatim}
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \input{Tikz/Gaussian}
+            \caption{Distribuição Gaussiana de intensidade $I$ em 
+            função de $x$.}
+            \label{fig:placeholder}
+        \end{figure}
+    \end{center}
+\end{verbatim}
+
+\par Inserir imagens, como arquivos \lstinline{.png}, é igualmente simples; tudo o que você precisa fazer é substituir \lstinline!\input{fonte_da_figura}! por \lstinline!\includegraphics{fonte_da_imagem}!. A \Cref{fig:MachDiamonds} pega uma imagem e a insere em uma figura.
+
+\begin{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/MachDiamonds.png}
+\caption{Diamantes de Mach na exaustão de um jato supersônico.}
+\label{fig:MachDiamonds}
+\end{figure}
+\end{center}
+
+\par Você também pode criar diagramas como fluxogramas nativamente em TikZ. Um exemplo é mostrado na \cref{fig:FlowChart}.
+
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/FlowChart}
+\caption{Um fluxograma criado nativamente em TikZ.}
+\label{fig:FlowChart}
+\end{figure}
+\end{center}
+
+\section{Obtendo Ajuda}
+\input{examples/PT/gettingHelp}

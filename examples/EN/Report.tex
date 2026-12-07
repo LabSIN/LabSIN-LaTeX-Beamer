@@ -1,0 +1,244 @@
+\section{Introduction}
+%
+\par In the introduction, you must present the context of the problem, the motivation of the study and the gap in the literature that the work seeks to fill.
+%
+\input{examples/EN/welcomeToLaTeX}
+%
+\subsection{Objectives}
+%
+\par This section should provide an overview of the objectives of the work. In this example document, this section also serves as a demonstration of the use of the \lstinline!\section!, \lstinline!\subsection! and \lstinline!\subsubsection! commands. To begin a new section (such as the present section), use the command \lstinline!\section{section_name}! in which \lstinline!section_name! corresponds to the name of the section - in this case \lstinline!Objectives!.
+%
+\section{Literature review}
+%
+\par This section will present the fundamental concepts, related works and the fundamental basis necessary to understand the problem studied and addressed by your thesis.
+%
+\subsection{Main theme}
+%
+\par This section should contain your literature review. In this example document, the following sections contain some useful commands that you should probably use to make your life easier when writing your thesis.
+%
+\subsection{Academic Writing in \LaTeX}
+%
+\par This subsection covers the best practices for writing your thesis efficiently using the packages included in this template.
+%
+\subsubsection{Citing Literature}
+\input{examples/EN/citingLiterature}
+%
+\subsubsection{Smart Quotations}
+\input{examples/EN/smartQuotations}
+%
+\subsubsection{Smart Acronyms and Abbreviations}
+%
+\par Since you are writing a thesis, it is likely that you will use a lot of acronyms, abbreviations and symbols throughout the text. The core command that you will use for words and acronyms in your glossary is \lstinline!\gls{}!. It tracks usage automatically. You must add the symbol to the glossary; I have provided an example of how to do this in \lstinline{examples/glossary.tex}. You will see that it contains a glossary entry named \lstinline!ai!:
+%
+\begin{verbatim}
+    \newacronym{ai}{AI}{Artificial Intelligence}
+\end{verbatim}
+%
+\par The first key, \lstinline!ai!, is the symbol by which you can reference it in the text. The second, \lstinline!AI!, is the acronym and the final entry \lstinline!Artificial Intelligence! is its definition. How it displays in the document depends on whether or not the acronym has been spelled out prior. This way, you do not need to worry about whether or not you have defined a symbol or an acronym in your list of symbols; \LaTeX will do it for you.
+%
+\begin{itemize}
+    \item \textbf{First use:} The future of \gls{ai} is rapidly evolving.
+    \item \textbf{Second use:} The future of \gls{ai} depends on data quality.
+\end{itemize}
+%
+\par You can automatically pluralize your acronyms using the \lstinline!\glspl{}! command. 
+%
+\begin{itemize}
+    \item \textbf{First use (plural):} We are training several \glspl{cnn} for image recognition.
+    \item \textbf{Second use (plural):} These \glspl{cnn} require heavy computational power.
+\end{itemize}
+%
+\par If you want to bypass the smart tracking and force a specific version of the acronym:
+%
+\begin{itemize}
+    \item \textbf{Force Short:} \lstinline!\acrshort{abnt}! $\rightarrow$ \acrshort{abnt}
+    \item \textbf{Force Long:} \lstinline!\acrlong{abnt}! $\rightarrow$ \acrlong{abnt}
+    \item \textbf{Force Full (Long + Short):} \lstinline!\acrfull{abnt}! $\rightarrow$ \acrfull{abnt}
+\end{itemize}
+%
+\par If your long text is lowercase (e.g., \enquote{artificial intelligence}) but you are starting a sentence, use \lstinline!\Acr{}! or \lstinline!\Acrpl{}! to capitalize the first letter.
+%
+\par \Acrlong{cnn} is a popular architecture.
+%
+\par If you start a new section and want acronyms to be spelled out fully the next time they are used, you can reset them.
+%
+\begin{itemize}
+    \item \textbf{Reset all:} \lstinline!\glsresetall!
+    \item \textbf{Reset just \lstinline{ai}:} \lstinline!\glsreset{ai}!
+\end{itemize}
+%
+%\glsresetall
+\glsreset{ai}
+%
+\par After a reset, the next use behaves like the very first use again: \gls{ai}.
+%
+\par Your list of symbols can be handled in an identical manner. However, for the list of symbols, we must specify that the symbol is a symbol rather than an abbreviation or an acronym, and provide a method of sorting (in case the symbol is not a letter, such as $\phi$). The code snippet below defines a symbol $\gls{symb:E}$:
+%
+\begin{verbatim}
+    \newglossaryentry{symb:E}
+    {
+        type = symbols,
+        name = {\ensuremath{E}},
+        description = {Energy},
+        sort = {E}
+    }
+\end{verbatim}
+%
+\par Once defined, you can insert the symbol into your document using the exact same \lstinline!\gls{}! command used for acronyms. For example, typing \lstinline!\gls{symb:E}! will render the symbol (\gls{symb:E}) in the text and automatically ensure it appears in your list of symbols.
+%
+\subsubsection{Typesetting Chemical Reactions}
+%
+\par When writing chemical equations in \LaTeX, standard math environments like \lstinline{equation} or \lstinline{align} require tedious manual formatting for subscripts, superscripts, and reaction arrows. To streamline this process, this document utilizes the \lstinline{chemmacros} package in conjunction with the \lstinline{mhchem} formula renderer. 
+%
+\par These packages provide dedicated environments that automatically parse standard plaintext chemical notation. For a single, numbered equation, you can use the \lstinline{reaction} environment. Within this environment, numbers are automatically subscripted, states of matter enclosed in parentheses are formatted correctly, and hyphens with angle brackets are converted into proper reaction arrows.
+%
+\par \Cref{re:MethaneCombustion} demonstrates a standard chemical reaction, the combustion of methane:
+%
+\begin{reaction}\label{re:MethaneCombustion}
+  CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)
+\end{reaction}
+%
+\par When multiple reactions need to be displayed sequentially, the \lstinline{reactions} environment should be used. This behaves similarly to the standard math \lstinline{align} environment. By placing an ampersand (\lstinline{&}) immediately before the reaction arrows, the equations are perfectly aligned down the center of the page. 
+%
+\par This environment also easily handles different arrow types, such as the equilibrium arrow (\lstinline{<=>}) used in the Haber process:
+%
+\begin{reactions}
+  H2 + I2  &-> 2HI \\
+  N2 + 3H2 &<=> 2NH3
+\end{reactions}
+%
+\par Because these environments are semantically separated from standard math blocks, you do not need to wrap molecules in any special commands (like \lstinline!\ce{}!). The package assumes everything inside the block is a chemical formula, keeping the source code clean even for simple neutralizations:
+%
+\begin{reaction}
+  NaOH + HCl -> NaCl + H2O
+\end{reaction}
+%
+\par Using these dedicated chemistry environments ensures consistent typography, allows for proper cross-referencing using \lstinline!Cref{}!, and allows chemical reactions to be numbered independently from mathematical equations if desired.
+%
+\subsubsection{Drawing Chemical Structures}
+%
+\par The \lstinline{chemfig} package is the standard tool for drawing 2D molecular structures in \LaTeX. It builds molecules by tracking bonds from atom to atom, making it highly customizable.
+%
+\par Cyclic molecules are initiated with an asterisk (\lstinline{*}), followed by the number of vertices in the ring, and then the sequence of bonds enclosed in parentheses.
+%
+\begin{itemize}
+    \item \lstinline{-} denotes a single bond.
+    \item \lstinline{=} denotes a double bond.
+\end{itemize}
+%
+\par To draw a benzene ring with alternating double bonds, we specify a 6-membered ring and alternate the bond types. The command \lstinline!\chemfig{*6(-=-=-=)}! produces:
+%
+\begin{center}
+    \chemfig{*6(-=-=-=)}
+\end{center}
+%
+\par To draw a delocalized benzene ring (with a circle in the center), we use two asterisks (\lstinline{**}). All bonds inside the parentheses should be typed as single bonds, as the double asterisks handle the circle drawing. You can draw a delocalized benzene ring with the command \lstinline!\chemfig{**6(------)}!, the output of which is:
+%
+\begin{center}
+    \chemfig{**6(------)}
+\end{center}
+%
+\par To add a branch (like a hydroxyl group to make phenol), place the branching bond and atom inside a nested set of parentheses right before the main ring bond continues. The command \lstinline!\chemfig{*6(-(-OH)=-=-=)}! draws a phenol molecule:
+%
+\begin{center}
+    \chemfig{*6(-(-OH)=-=-=)}
+\end{center}
+%
+\section{Methodology}
+%
+\par In this section, you should describe the materials, methods, experimental procedures, mathematical models, simulations or analytical methods that will be used in your thesis.
+%
+\par In this example document, the following sections contain some examples of how to typeset math equations and numbers, as well as how to display figures and tables.
+%
+\subsection{Math, Figures, and Tables}
+%
+\subsubsection{Smart Cross-Referencing and Equations}
+\input{examples/EN/smartCrossReferencingAndEquations}
+%
+\subsubsection{Formatting Numbers and Tables}
+\input{examples/EN/formattingNumbersAndTables}
+\input{examples/EN/exampleTable}
+%
+\par To see how these commands structure a table, here is the code used to generate \cref{tab:params}:
+%
+\begin{verbatim}
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{l c r}
+            \toprule
+            \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+            \midrule
+            Reynolds number & $Re$ & \SI{10000}{} \\
+            Speed of light & $c$ & \SI{299792458}{\meter\per\second} \\
+            \bottomrule
+        \end{tabular}
+        \caption{Example table of parameters.}
+        \label{tab:params}
+    \end{table}
+\end{verbatim}
+%
+\subsection{Data and Figures}
+%
+\subsubsection{Adding Figures}
+\input{examples/EN/addingFigures}
+\input{examples/EN/exampleFigure}
+%
+\par In order to insert \cref{fig:placeholder}, use:
+%
+\begin{verbatim}
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \input{Tikz/Gaussian}
+            \caption{Gaussian distribution of intensity $I$ as a
+            function of $x$.}
+            \label{fig:placeholder}
+        \end{figure}
+    \end{center}
+\end{verbatim}
+%
+\par Inserting images, such as \lstinline{.png} files, is similarly straightforward; all you need to do is replace \lstinline!\input{figure_source}! with \lstinline!\includegraphics{image_source}!. \Cref{fig:MachDiamonds} takes an image and inserts it into a figure.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/MachDiamonds.png}
+\caption{Mach diamonds in the exhaust of a supersonic jet.}
+\label{fig:MachDiamonds}
+\end{figure}
+\end{center}
+%
+\par You can also create diagrams such as flow charts natively in TikZ. An example is shown in \cref{fig:FlowChart}.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/FlowChart}
+\caption{A flow chart created natively in TikZ.}
+\label{fig:FlowChart}
+\end{figure}
+\end{center}
+%
+\subsection{Getting Help}
+\input{examples/EN/gettingHelp}
+%
+\section{Results and discussion}
+%
+\par In this section, you should present the results obtained and discuss their relation to the objectives, methodology and the literature.
+%
+\subsection{Principal results}
+%
+\par In this section, you should describe the main results. You should avoid presenting just figures and tables; you should explain the physical result in the text.
+%
+\subsection{Discussion}
+%
+\par In this section, you should discuss the implications of the results, in addition to potential limitations and uncertainties. TikZ is capable of far more than just simple line plots - you can draw surface plots, for example, as demonstrated in \cref{fig:Gaussian2D}.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/GaussianSurface}
+\caption{A two-dimensional Gaussian distribution.}
+\label{fig:Gaussian2D}
+\end{figure}
+\end{center}

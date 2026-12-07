@@ -1,0 +1,29 @@
+\makeatletter
+\def\input@path{{lslm/}}
+\makeatother
+\documentclass[brazilian]{lslmreport} 
+% Use [brazilian] or [english] depending on your needs
+%
+\input{examples/glossary}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Author block setup (using the authblk package loaded in the class)
+\title{Report Title: Subtitle if Applicable}
+%
+\author[1]{Author Name One}
+\author[1,2]{Author Name Two}
+\affil[1]{Department of Chemical Engineering, Universidade Federal de Santa Catarina (UFSC)}
+\affil[2]{\labSIN -- \labSINFull}
+\affil[3]{\labMASSA -- \labMASSAFull}
+%
+\date{\today}
+%
+\begin{document}
+%
+\maketitle
+%
+\input{examples/PT/Report}
+%
+\printbibliography
+%
+\end{document}

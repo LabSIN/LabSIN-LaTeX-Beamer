@@ -1,0 +1,244 @@
+\section{Introdução}
+%
+\par Na introdução, você deve apresentar o contexto do problema, a motivação do estudo e a lacuna na literatura que o trabalho busca preencher.
+%
+\input{examples/PT/welcomeToLaTeX}
+%
+\subsection{Objetivos}
+%
+\par Esta seção deve fornecer uma visão geral dos objetivos do trabalho. Neste documento de exemplo, esta seção também serve como uma demonstração do uso dos comandos \lstinline!\section!, \lstinline!\subsection! e \lstinline!\subsubsection!. Para iniciar uma nova seção (como a presente seção), use o comando \lstinline!\section{nome_da_secao}! no qual \lstinline!nome_da_secao! corresponde ao nome da seção - neste caso \lstinline!Objetivos!.
+%
+\section{Revisão da Literatura}
+%
+\par Esta seção apresentará os conceitos fundamentais, trabalhos relacionados e a base fundamental necessária para compreender o problema estudado e abordado por sua tese.
+%
+\subsection{Tema Principal}
+%
+\par Esta seção deve conter sua revisão da literatura. Neste documento de exemplo, as seções a seguir contêm alguns comandos úteis que você provavelmente deve usar para facilitar sua vida ao escrever sua tese.
+%
+\subsection{Escrita Acadêmica em \LaTeX}
+%
+\par Esta subseção aborda as melhores práticas para escrever sua tese de forma eficiente usando os pacotes incluídos neste modelo.
+%
+\subsubsection{Citando a Literatura}
+\input{examples/PT/citingLiterature}
+%
+\subsubsection{Aspas Inteligentes}
+\input{examples/PT/smartQuotations}
+%
+\subsubsection{Acrônimos e Abreviações Inteligentes}
+%
+\par Como você está escrevendo uma tese, é provável que você use muitos acrônimos, abreviações e símbolos ao longo do texto. O comando principal que você usará para palavras e acrônimos em seu glossário é \lstinline!\gls{}!. Ele rastreia o uso automaticamente. Você deve adicionar o símbolo ao glossário; eu forneci um exemplo de como fazer isso em \lstinline{examples/glossary.tex}. Você verá que ele contém uma entrada de glossário chamada \lstinline!ia!:
+%
+\begin{verbatim}
+    \newacronym{ia}{IA}{Inteligência Artificial}
+\end{verbatim}
+%
+\par A primeira chave, \lstinline!ia!, é o símbolo pelo qual você pode referenciá-lo no texto. A segunda, \lstinline!IA!, é o acrônimo e a entrada final \lstinline!Inteligencia Artificial! é sua definição. A forma como é exibido no documento depende se o acrônimo foi escrito por extenso antes ou não. Dessa forma, você não precisa se preocupar se definiu ou não um símbolo ou um acrônimo em sua lista de símbolos; o \LaTeX fará isso por você.
+%
+\begin{itemize}
+    \item \textbf{Primeiro uso:} O futuro da \gls{ia} está evoluindo rapidamente.
+    \item \textbf{Segundo uso:} O futuro da \gls{ia} depende da qualidade dos dados.
+\end{itemize}
+%
+\par Você pode pluralizar automaticamente seus acrônimos usando o comando \lstinline!\glspl{}!. 
+%
+\begin{itemize}
+    \item \textbf{Primeiro uso (plural):} Estamos treinando várias \glspl{cnn} para reconhecimento de imagens.
+    \item \textbf{Segundo uso (plural):} Essas \glspl{cnn} requerem alto poder computacional.
+\end{itemize}
+%
+\par Se você quiser contornar o rastreamento inteligente e forçar uma versão específica do acrônimo:
+%
+\begin{itemize}
+    \item \textbf{Forçar Curto:} \lstinline!\acrshort{abnt}! $\rightarrow$ \acrshort{abnt}
+    \item \textbf{Forçar Longo:} \lstinline!\acrlong{abnt}! $\rightarrow$ \acrlong{abnt}
+    \item \textbf{Forçar Completo (Longo + Curto):} \lstinline!\acrfull{abnt}! $\rightarrow$ \acrfull{abnt}
+\end{itemize}
+%
+\par Se o seu texto longo estiver em letras minúsculas (por exemplo, \enquote{inteligência artificial}), mas você estiver iniciando uma frase, use \lstinline!\Acr{}! ou \lstinline!\Acrpl{}! para colocar a primeira letra em maiúscula.
+%
+\par \Acrlong{cnn} é uma arquitetura popular.
+%
+\par Se você iniciar uma nova seção e quiser que os acrônimos sejam escritos por extenso da próxima vez que forem usados, você pode redefini-los.
+%
+\begin{itemize}
+    \item \textbf{Redefinir todos:} \lstinline!\glsresetall!
+    \item \textbf{Redefinir apenas \lstinline{ia}:} \lstinline!\glsreset{ia}!
+\end{itemize}
+%
+%\glsresetall
+\glsreset{ia}
+%
+\par Após uma redefinição, o próximo uso se comportará como o primeiro uso novamente: \gls{ia}.
+%
+\par Sua lista de símbolos pode ser tratada de maneira idêntica. No entanto, para a lista de símbolos, devemos especificar que o símbolo é um símbolo em vez de uma abreviação ou um acrônimo, e fornecer um método de ordenação (caso o símbolo não seja uma letra, como $\phi$). O trecho de código abaixo define um símbolo $\gls{symb:E}$:
+%
+\begin{verbatim}
+    \newglossaryentry{symb:E}
+    {
+        type = symbols,
+        name = {\ensuremath{E}},
+        description = {Energia},
+        sort = {E}
+    }
+\end{verbatim}
+%
+\par Uma vez definido, você pode inserir o símbolo em seu documento usando exatamente o mesmo comando \lstinline!\gls{}! usado para acrônimos. Por exemplo, digitar \lstinline!\gls{symb:E}! renderizará o símbolo (\gls{symb:E}) no texto e garantirá automaticamente que ele apareça em sua lista de símbolos.
+%
+\subsubsection{Formatando Reações Químicas}
+%
+\par Ao escrever equações químicas em \LaTeX, ambientes matemáticos padrão como \lstinline{align} ou \lstinline{equation} exigem formatação manual tediosa para subscritos, sobrescritos e setas de reação. Para simplificar esse processo, este documento utiliza o pacote \lstinline{chemmacros} em conjunto com o renderizador de fórmulas \lstinline{mhchem}. 
+%
+\par Esses pacotes fornecem ambientes dedicados que analisam automaticamente a notação química padrão em texto simples. Para uma equação única e numerada, você pode usar o ambiente \lstinline{reaction}. Dentro desse ambiente, os números são automaticamente subscritos, os estados da matéria entre parênteses são formatados corretamente e os hifens com colchetes angulares são convertidos em setas de reação adequadas.
+%
+\par A \Cref{re:MethaneCombustion} demonstra uma reação química padrão, a combustão do metano:
+%
+\begin{reaction}\label{re:MethaneCombustion}
+  CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)
+\end{reaction}
+%
+\par Quando múltiplas reações precisam ser exibidas sequencialmente, você deveria usar o ambiente \lstinline{reactions}. Ele se comporta de forma semelhante ao ambiente matemático padrão \lstinline{align}. Ao colocar um e comercial (\lstinline{\&}) imediatamente antes das setas de reação, as equações ficam perfeitamente alinhadas no centro da página. 
+%
+\par Este ambiente também lida facilmente com diferentes tipos de setas, como a seta de equilíbrio (\lstinline{<=>}) usada no processo de Haber:
+%
+\begin{reactions}
+  H2 + I2  &-> 2HI \\
+  N2 + 3H2 &<=> 2NH3
+\end{reactions}
+%
+\par Como esses ambientes são separados semanticamente dos blocos matemáticos padrão, você não precisa envolver as moléculas em nenhum comando especial (como \lstinline!\ce{}!). O pacote assume que tudo dentro do bloco é uma fórmula química, mantendo o código-fonte limpo mesmo para neutralizações simples:
+%
+\begin{reaction}
+  NaOH + HCl -> NaCl + H2O
+\end{reaction}
+%
+\par O uso desses ambientes de química dedicados garante uma tipografia consistente, permite referência cruzada adequada usando \lstinline!\Cref{}! e permite que as reações químicas sejam numeradas independentemente das equações matemáticas, se desejado.
+%
+\subsubsection{Desenhando Estruturas Químicas}
+%
+\par O pacote \lstinline{chemfig} é a ferramenta padrão para desenhar estruturas moleculares 2D em \LaTeX. Ele constrói moléculas rastreando as ligações de átomo para átomo, tornando-o altamente personalizável.
+%
+\par Moléculas cíclicas são iniciadas com um asterisco (\lstinline{*}), seguido pelo número de vértices no anel e, em seguida, a sequência de ligações entre parênteses.
+%
+\begin{itemize}
+    \item \lstinline{-} denota uma ligação simples.
+    \item \lstinline{=} denota uma ligação dupla.
+\end{itemize}
+%
+\par Para desenhar um anel de benzeno com ligações duplas alternadas, especificamos um anel de 6 membros e alternamos os tipos de ligação. O comando \lstinline!\chemfig{*6(-=-=-=)}! produz:
+%
+\begin{center}
+    \chemfig{*6(-=-=-=)}
+\end{center}
+%
+\par Para desenhar um anel de benzeno deslocalizado (com um círculo no centro), usamos dois asteriscos (\lstinline{**}). Todas as ligações dentro dos parênteses devem ser digitadas como ligações simples, pois os dois asteriscos lidam com o desenho do círculo. Você pode desenhar um anel de benzeno deslocalizado com o comando \lstinline!\chemfig{**6(------)}!, cuja saída é:
+%
+\begin{center}
+    \chemfig{**6(------)}
+\end{center}
+%
+\par Para adicionar uma ramificação (como um grupo hidroxila para formar o fenol), coloque a ligação de ramificação e o átomo dentro de um conjunto aninhado de parênteses logo antes que a ligação principal do anel continue. O comando \lstinline!\chemfig{*6(-(-OH)=-=-=)}! desenha uma molécula de fenol:
+%
+\begin{center}
+    \chemfig{*6(-(-OH)=-=-=)}
+\end{center}
+%
+\section{Metodologia}
+%
+\par Nesta seção, você deve descrever os materiais, métodos, procedimentos experimentais, modelos matemáticos, simulações ou métodos analíticos que serão usados em sua tese.
+%
+\par Neste documento de exemplo, as seções a seguir contêm alguns exemplos de como formatar equações matemáticas e números, bem como exibir figuras e tabelas.
+%
+\subsection{Matemática, Figuras e Tabelas}
+%
+\subsubsection{Referências Cruzadas Inteligentes e Equações}
+\input{examples/PT/smartCrossReferencingAndEquations}
+%
+\subsubsection{Formatando Números e Tabelas}
+\input{examples/PT/formattingNumbersAndTables}
+\input{examples/PT/exampleTable}
+%
+\par Para ver como esses comandos estruturam uma tabela, aqui está o código usado para gerar a \cref{tab:params}:
+%
+\begin{verbatim}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l c r}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} \\
+        \midrule
+        Número de Mach & $Ma$ & \SI{0.1}{} \\
+        Velocidade da luz & $c$ & \SI{299792458}{\meter\per\second} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Tabela de exemplo de parâmetros.}
+    \label{tab:params}
+\end{table}
+\end{verbatim}
+%
+\subsection{Dados e Figuras}
+%
+\subsubsection{Adicionando Figuras}
+\input{examples/PT/addingFigures}
+\input{examples/PT/exampleFigure}
+%
+\par Para inserir a \cref{fig:placeholder}, use:
+%
+\begin{verbatim}
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \input{Tikz/Gaussian}
+            \caption{Distribuição Gaussiana de intensidade $I$ em
+            função de $x$.}
+            \label{fig:placeholder}
+        \end{figure}
+    \end{center}
+\end{verbatim}
+%
+\par Inserir imagens, como arquivos \lstinline{.png}, é igualmente simples; tudo o que você precisa fazer é substituir \lstinline!\input{fonte_da_figura}! por \lstinline!\includegraphics{fonte_da_imagem}!. A \Cref{fig:MachDiamonds} pega uma imagem e a insere em uma figura.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/MachDiamonds.png}
+\caption{Diamantes de Mach na exaustão de um jato supersônico.}
+\label{fig:MachDiamonds}
+\end{figure}
+\end{center}
+%
+\par Você também pode criar diagramas como fluxogramas nativamente em TikZ. Um exemplo é mostrado na \cref{fig:FlowChart}.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/FlowChart}
+\caption{Um fluxograma criado nativamente em TikZ.}
+\label{fig:FlowChart}
+\end{figure}
+\end{center}
+%
+\subsection{Obtendo Ajuda}
+\input{examples/PT/gettingHelp}
+%
+\section{Resultados e Discussão}
+%
+\par Nesta seção, você deve apresentar os resultados obtidos e discutir sua relação com os objetivos, metodologia e a literatura.
+%
+\subsection{Resultados Principais}
+%
+\par Nesta seção, você deve descrever os principais resultados. Você deve evitar apresentar apenas figuras e tabelas; você deve explicar o resultado físico no texto.
+%
+\subsection{Discussão}
+%
+\par Nesta seção, você deve discutir as implicações dos resultados, além de possíveis limitações e incertezas. O TikZ é capaz de muito mais do que apenas gráficos de linhas simples - você pode desenhar gráficos de superfície, por exemplo, conforme demonstrado na \cref{fig:Gaussian2D}.
+%
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/GaussianSurface}
+\caption{Uma distribuição Gaussiana bidimensional.}
+\label{fig:Gaussian2D}
+\end{figure}
+\end{center}

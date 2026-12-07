@@ -1,0 +1,21 @@
+\par In engineering, you will frequently display equations. Use the \lstinline{equation} environment alongside the \lstinline{cleveref} package to reference them automatically. To properly label an equation, write your code like this:
+%
+\begin{verbatim}
+    \begin{equation}\label{eq:Einstein}
+        \gls{symb:E} = \gls{symb:m}\,\gls{symb:c}^{2}
+    \end{equation}
+\end{verbatim}
+%
+\par This produces an example of a typeset equation, in this case Einstein's famous equation relating energy \gls{symb:E}, mass \gls{symb:m} and the speed of light \gls{symb:c}:
+%
+\begin{equation}\label{eq:Einstein}
+    \gls{symb:E} = \gls{symb:m}\,\gls{symb:c}^{2}
+\end{equation}
+%
+\begin{itemize}
+    \item \textbf{Lowercase:} Use \lstinline!\cref{eq:Einstein}! to output \enquote{\cref{eq:Einstein}} mid-sentence.
+    \item \textbf{Uppercase:} Use \lstinline!\Cref{eq:Einstein}! at the start of a sentence.
+\end{itemize}
+%
+\par The true power of \lstinline{cleveref} is that it automatically detects the type of environment you are referencing. You never need to manually type the words \enquote{equation}, \enquote{figure}, or \enquote{table}. 
+%

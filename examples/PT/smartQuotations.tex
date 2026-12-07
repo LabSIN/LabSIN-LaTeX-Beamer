@@ -1,0 +1,8 @@
+\par Nunca use aspas padrão do teclado (\lstinline!"Hello, world"!) no \LaTeX, pois elas frequentemente são renderizadas ao contrário ou apontando para a direção errada. Em vez disso, este modelo utiliza o pacote \lstinline{csquotes}. Sempre envolva o texto citado no comando \lstinline!enquote!:
+%
+\begin{itemize}
+    \item \textbf{Sintaxe:} \lstinline!\enquote{Sua citacao aqui.}!
+    \item \textbf{Resultado:} \enquote{Sua citação aqui.}
+\end{itemize}
+%
+\par \textbf{Por que usar isso:} Isso garante que você sempre obtenha as aspas direcionais corretas (aspas curvas) automaticamente. Além disso, ele adapta perfeitamente o estilo das aspas ao idioma ativo do documento (por exemplo, Português vs. Inglês).

@@ -1,0 +1,1 @@
+$ENV{'TEXINPUTS'} = './lslm//:' . $ENV{'TEXINPUTS'};

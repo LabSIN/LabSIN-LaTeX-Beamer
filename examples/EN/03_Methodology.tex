@@ -1,0 +1,77 @@
+\chapter{Methodology}
+
+\par In this chapter, you should describe the materials, methods, experimental procedures, mathematical models, simulations or analytical methods that will be used in your thesis.
+
+\par In this example document, the following sections contain some examples of how to typeset math equations and numbers, as well as how to display figures and tables.
+
+\section{Math, Figures, and Tables}
+
+\subsection{Smart Cross-Referencing and Equations}
+\input{examples/EN/smartCrossReferencingAndEquations}
+
+\subsection{Formatting Numbers and Tables}
+\input{examples/EN/formattingNumbersAndTables}
+\input{examples/EN/exampleTable}
+
+\par To see how these commands structure a table, here is the code used to generate \cref{tab:params}:
+%
+\begin{verbatim}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l c r}
+        \toprule
+        \textbf{Parameter} & \textbf{Symbol} & \textbf{Value} \\
+        \midrule
+        Mach number & $Ma$ & \SI{0.1}{} \\
+        Speed of light & $c$ & \SI{299792458}{\meter\per\second} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Example table of parameters.}
+    \label{tab:params}
+\end{table}
+\end{verbatim}
+
+\section{Data and Figures}
+
+\subsection{Adding Figures}
+\input{examples/EN/addingFigures}
+\input{examples/EN/exampleFigure}
+
+\par In order to insert \cref{fig:placeholder}, use:
+%
+\begin{verbatim}
+    \begin{center}
+        \begin{figure}[H]
+            \centering
+            \input{Tikz/Gaussian}
+            \caption{Gaussian distribution of intensity $I$ as a
+            function of $x$.}
+            \label{fig:placeholder}
+        \end{figure}
+    \end{center}
+\end{verbatim}
+
+\par Inserting images, such as \lstinline{.png} files, is similarly straightforward; all you need to do is replace \lstinline!\input{figure_source}! with \lstinline!\includegraphics{image_source}!. \Cref{fig:MachDiamonds} takes an image and inserts it into a figure.
+
+\begin{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/MachDiamonds.png}
+\caption{Mach diamonds in the exhaust of a supersonic jet.}
+\label{fig:MachDiamonds}
+\end{figure}
+\end{center}
+
+\par You can also create diagrams such as flow charts natively in TikZ. An example is shown in \cref{fig:FlowChart}.
+
+\begin{center}
+\begin{figure}[H]
+\centering
+\input{Tikz/FlowChart}
+\caption{A flow chart created natively in TikZ.}
+\label{fig:FlowChart}
+\end{figure}
+\end{center}
+
+\section{Getting Help}
+\input{examples/EN/gettingHelp}

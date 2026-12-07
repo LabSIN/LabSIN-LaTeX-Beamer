@@ -1,0 +1,148 @@
+\chapter{Literature review}
+%
+\par This chapter will present the fundamental concepts, related works and the fundamental basis necessary to understand the problem studied and addressed by your thesis.
+%
+\section{Main theme}
+%
+\par This section should contain your literature review. In this example document, the following sections contain some useful commands that you should probably use to make your life easier when writing your thesis.
+%
+\section{Academic Writing in \LaTeX}
+%
+\par This chapter covers the best practices for writing your thesis efficiently using the packages included in this template.
+%
+\subsection{Citing Literature}
+\input{examples/EN/citingLiterature}
+%
+\subsection{Smart Quotations}
+\input{examples/EN/smartQuotations}
+%
+\subsection{Smart Acronyms and Abbreviations}
+%
+\par Since you are writing a thesis, it is likely that you will use a lot of acronyms, abbreviations and symbols throughout the text. The core command that you will use for words and acronyms in your glossary is \lstinline!\gls{}!. It tracks usage automatically. You must add the symbol to the glossary; I have provided an example of how to do this in \lstinline{examples/glossary.tex}. You will see that it contains a glossary entry named \lstinline!ai!:
+%
+\begin{verbatim}
+    \newacronym{ai}{AI}{Artificial Intelligence}
+\end{verbatim}
+%
+\par The first key, \lstinline!ai!, is the symbol by which you can reference it in the text. The second, \lstinline!AI!, is the acronym and the final entry \lstinline!Artificial Intelligence! is its definition. How it displays in the document depends on whether or not the acronym has been spelled out prior. This way, you do not need to worry about whether or not you have defined a symbol or an acronym in your list of symbols; \LaTeX will do it for you.
+%
+\begin{itemize}
+    \item \textbf{First use:} The future of \gls{ai} is rapidly evolving.
+    \item \textbf{Second use:} The future of \gls{ai} depends on data quality.
+\end{itemize}
+%
+\subsubsection{Plurals}
+\par You can automatically pluralize your acronyms using the \lstinline!\glspl{}! command. 
+%
+\begin{itemize}
+    \item \textbf{First use (plural):} We are training several \glspl{cnn} for image recognition.
+    \item \textbf{Second use (plural):} These \glspl{cnn} require heavy computational power.
+\end{itemize}
+%
+\subsubsection{Forcing Specific Formats}
+\par If you want to bypass the smart tracking and force a specific version of the acronym:
+%
+\begin{itemize}
+    \item \textbf{Force Short:} \lstinline!\acrshort{abnt}! $\rightarrow$ \acrshort{abnt}
+    \item \textbf{Force Long:} \lstinline!\acrlong{abnt}! $\rightarrow$ \acrlong{abnt}
+    \item \textbf{Force Full (Long + Short):} \lstinline!\acrfull{abnt}! $\rightarrow$ \acrfull{abnt}
+\end{itemize}
+%
+\subsubsection{Capitalization at the Start of a Sentence}
+\par If your long text is lowercase (e.g., \enquote{artificial intelligence}) but you are starting a sentence, use \lstinline!\Acr{}! or \lstinline!\Acrpl{}! to capitalize the first letter.
+%
+\par \Acrlong{cnn} is a popular architecture.
+%
+\subsubsection{Resetting Acronyms}
+\par If you start a new chapter and want acronyms to be spelled out fully the next time they are used, you can reset them.
+%
+\begin{itemize}
+    \item \textbf{Reset all:} \lstinline!\glsresetall!
+    \item \textbf{Reset just \lstinline{ai}:} \lstinline!\glsreset{ai}!
+\end{itemize}
+%
+%\glsresetall
+\glsreset{ai}
+%
+\par After a reset, the next use behaves like the very first use again: \gls{ai}.
+%
+\subsubsection{Symbols}
+%
+\par Your list of symbols can be handled in an identical manner. However, for the list of symbols, we must specify that the symbol is a symbol rather than an abbreviation or an acronym, and provide a method of sorting (in case the symbol is not a letter, such as $\phi$). The code snippet below defines a symbol $\gls{symb:E}$:
+%
+\begin{verbatim}
+    \newglossaryentry{symb:E}
+    {
+        type = symbols,
+        name = {\ensuremath{E}},
+        description = {Energy},
+        sort = {E}
+    }
+\end{verbatim}
+%
+\par Once defined, you can insert the symbol into your document using the exact same \lstinline!\gls{}! command used for acronyms. For example, typing \lstinline!\gls{symb:E}! will render the symbol (\gls{symb:E}) in the text and automatically ensure it appears in your list of symbols.
+%
+\subsection{Typesetting Chemical Reactions}
+%
+\par When writing chemical equations in \LaTeX, standard math environments like \lstinline{align} or \lstinline{equation} require tedious manual formatting for subscripts, superscripts, and reaction arrows. To streamline this process, this document utilizes the \lstinline{chemmacros} package in conjunction with the \lstinline{mhchem} formula renderer. 
+%
+\par These packages provide dedicated environments that automatically parse standard plaintext chemical notation. For a single, numbered equation, you can use the \lstinline{reaction} environment. Within this environment, numbers are automatically subscripted, states of matter enclosed in parentheses are formatted correctly, and hyphens with angle brackets are converted into proper reaction arrows. \Cref{re:MethaneCombustion} demonstrates a standard chemical reaction, the combustion of methane:
+%
+\begin{reaction}\label{re:MethaneCombustion}
+  CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)
+\end{reaction}
+%
+\par When multiple reactions need to be displayed sequentially, the \lstinline{reactions} environment should be used. This behaves similarly to the standard math \lstinline{align} environment. By placing an ampersand (\lstinline{\&}) immediately before the reaction arrows, the equations are perfectly aligned down the center of the page. 
+%
+\par This environment also easily handles different arrow types, such as the equilibrium arrow (\lstinline{<=>}) used in the Haber process:
+%
+\begin{reactions}
+  H2 + I2  &-> 2HI \\
+  N2 + 3H2 &<=> 2NH3
+\end{reactions}
+%
+\par Because these environments are semantically separated from standard math blocks, you do not need to wrap molecules in any special commands (like \lstinline!\ce{}!). The package assumes everything inside the block is a chemical formula, keeping the source code clean even for simple neutralizations:
+%
+\begin{reaction}
+  NaOH + HCl -> NaCl + H2O
+\end{reaction}
+%
+\par Using these dedicated chemistry environments ensures consistent typography, allows for proper cross-referencing using \lstinline!\Cref\{\}!, and allows chemical reactions to be numbered independently from mathematical equations if desired.
+%
+\subsection{Drawing Chemical Structures}
+%
+\par The \lstinline{chemfig} package is the standard tool for drawing 2D molecular structures in \LaTeX. It builds molecules by tracking bonds from atom to atom, making it highly customizable.
+%
+\subsubsection{The Benzene Ring}
+%
+\par Cyclic molecules are initiated with an asterisk (\lstinline{*}), followed by the number of vertices in the ring, and then the sequence of bonds enclosed in parentheses.
+%
+\begin{itemize}
+    \item \lstinline{-} denotes a single bond.
+    \item \lstinline{=} denotes a double bond.
+\end{itemize}
+%
+\subsubsection{Kekul\'{e} Structure}
+%
+\par To draw a benzene ring with alternating double bonds, we specify a 6-membered ring and alternate the bond types. The command \lstinline!\chemfig{*6(-=-=-=)}! produces:
+%
+\begin{center}
+    \chemfig{*6(-=-=-=)}
+\end{center}
+%
+\subsubsection{Delocalized Structure}
+%
+\par To draw a delocalized benzene ring (with a circle in the center), we use two asterisks (\lstinline{**}). All bonds inside the parentheses should be typed as single bonds, as the double asterisks handle the circle drawing. You can draw a delocalized benzene ring with the command \lstinline!\chemfig{**6(------)}!, the output of which is:
+%
+\begin{center}
+    \chemfig{**6(------)}
+\end{center}
+%
+\subsubsection{Adding Branches}
+%
+\par To add a branch (like a hydroxyl group to make phenol), place the branching bond and atom inside a nested set of parentheses right before the main ring bond continues. The command \lstinline!\chemfig{*6(-(-OH)=-=-=)}! draws a phenol molecule:
+%
+\begin{center}
+    \chemfig{*6(-(-OH)=-=-=)}
+\end{center}
+%

@@ -1,0 +1,21 @@
+\par Na engenharia, você frequentemente exibirá equações. Use o ambiente \lstinline{equation} junto com o pacote \lstinline{cleveref} para referenciá-las automaticamente. Para rotular corretamente uma equação, escreva seu código assim:
+%
+\begin{verbatim}
+    \begin{equation}\label{eq:Einstein}
+        \gls{symb:E} = \gls{symb:m}\,\gls{symb:c}^{2}
+    \end{equation}
+\end{verbatim}
+%
+\par Isso produz um exemplo de uma equação formatada, neste caso a famosa equação de Einstein relacionando energia \gls{symb:E}, massa \gls{symb:m} e a velocidade da luz \gls{symb:c}:
+%
+\begin{equation}\label{eq:Einstein}
+    \gls{symb:E} = \gls{symb:m}\,\gls{symb:c}^{2}
+\end{equation}
+%
+\begin{itemize}
+    \item \textbf{Minúsculas:} Use \lstinline!\cref{eq:Einstein}! para gerar \enquote{\cref{eq:Einstein}} no meio da frase.
+    \item \textbf{Maiúsculas:} Use \lstinline!\Cref{eq:Einstein}! no início de uma frase.
+\end{itemize}
+%
+\par O verdadeiro poder do \lstinline{cleveref} é que ele detecta automaticamente o tipo de ambiente que você está referenciando. Você nunca precisa digitar manualmente as palavras \enquote{equação}, \enquote{figura} ou \enquote{tabela}. 
+%

@@ -1,0 +1,45 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18} 
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.5\textwidth,
+    height=0.5\textwidth,
+    plot box ratio=1 1 1,
+    % title={Gaussian Surface Plot},
+    colormap/viridis,   
+    view={30}{30},
+    grid=major,
+    domain=-2:2,
+    y domain=-2:2,
+    samples=51,
+    zmin=0, zmax=1,
+    xtick = {-2, -1, 0, 1, 2},
+    ytick = {-2, -1, 0, 1, 2},
+    ztick = {0, 0.25, 0.5, 0.75, 1},
+    xlabel={$x$},
+    ylabel={$y$},
+    zlabel={$f\left(x,\,y\right)$},
+    declare function={gauss(\x,\y) = exp(-(\x^2 + \y^2));},
+    colorbar, 
+    colormap/viridis,
+    colorbar style=
+    {
+    ymin=0,
+    ymax=1,
+    ytick={0, 0.25, 0.5, 0.75, 1},
+    width=5pt,
+    tick style={draw=none},
+    at={(1.02, 1)}
+    }
+]
+    \addplot3 [surf, shader=interp] { gauss(x,y) };
+\end{axis}
+\path ($ (current axis.center) ! -1 ! (current bounding box.west |- current axis.center) $);
+
+\end{tikzpicture}
+\end{document}

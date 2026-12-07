@@ -1,0 +1,8 @@
+\par Never use standard keyboard quotes (\lstinline!"like this"!) in \LaTeX, as they often render backwards or facing the wrong direction. Instead, this template uses the \lstinline{csquotes} package. Always wrap your quoted text in the \lstinline!\enquote! command:
+%
+\begin{itemize}
+    \item \textbf{Syntax:} \lstinline!\enquote{Your quote here.}!
+    \item \textbf{Output:} \enquote{Your quote here.}
+\end{itemize}
+%
+\par \textbf{Why use this:} It ensures you always get the correct directional quotation marks (curly quotes) automatically. Furthermore, it seamlessly adapts the quote style to the document's active language (e.g., Portuguese vs. English).

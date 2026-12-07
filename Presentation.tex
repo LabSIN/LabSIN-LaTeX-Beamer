@@ -1,0 +1,100 @@
+\makeatletter
+\def\input@path{{lslm/}}
+\makeatother
+\documentclass[english]{lslmpresentation}
+
+\input{examples/glossary}
+
+%\usepackage[scaled=1.0]{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% Define the global metadata
+\title{\labSIN \& \labMASSA Template Guide}
+\author{Author Name}
+\institute{Universidade Federal de Santa Catarina}
+
+\begin{document}
+
+% ==========================================
+% OPENING SLIDES
+% ==========================================
+%\makeTitleFrame
+\makePictureTitleFrame{Feições Oleosas}{Estudo numérico e experimental da dinâmica associada à formação de feições oleosas no processo de descarte de água produzida}
+\makeTitleFrame
+\makeTableOfContents
+
+% ==========================================
+% SECTION 1: INTRODUCTION
+% ==========================================
+\section{Introduction}
+
+\makeSlide{Welcome to \LaTeX}
+{
+    \input{examples/PT/welcomeToLaTeX}
+}
+
+\section{Academic Writing in \LaTeX}
+
+\makeSlide{Structuring Your Layout}
+{
+    \input{examples/PT/structuringYourLayout}
+}
+
+\makeSlide{Citing Literature}
+{
+    \input{examples/PT/citingLiterature}
+}
+
+\makeSlide{Smart Quotations}
+{
+    \input{examples/PT/smartQuotations}
+}
+
+% ==========================================
+% SECTION 2: MATH & EQUATIONS
+% ==========================================
+\section{Mathematical Typesetting}
+
+\makeSlide{Smart Cross-Referencing \& Equations}
+{
+    \input{examples/PT/smartCrossReferencingAndEquations}
+}
+
+% ==========================================
+% SECTION 3: DATA AND FIGURES
+% ==========================================
+\section{Data and Figures}
+
+\makeDualSlideCL{Formatting Numbers and Tables}
+{
+    \input{examples/PT/formattingNumbersAndTables}
+}
+{
+    \input{examples/PT/exampleTable}
+}
+
+\makeDualSlide{Adding Figures}
+{
+    \input{examples/PT/addingFigures}
+}
+{
+    \input{examples/PT/exampleFigure}
+}
+
+% ==========================================
+% SECTION 4: CONCLUSIONS
+% ==========================================
+\section{Conclusions}
+
+\makeSlide{Getting Help}
+{
+    \input{examples/PT/gettingHelp}
+}
+
+% ==========================================
+% CLOSING SLIDES
+% ==========================================
+\makeReferencesSlide
+\makeFinalFrame
+
+\end{document}

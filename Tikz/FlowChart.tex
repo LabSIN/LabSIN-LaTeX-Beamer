@@ -1,0 +1,33 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{tikz}
+% Load libraries for flowchart shapes, arrow heads, and relative placement
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=28pt and 70pt,
+    startstop/.style = {rectangle, rounded corners, minimum width=84pt, minimum height=28pt, text centered, draw=black, fill=red!20},
+    process/.style   = {rectangle, minimum width=84pt, minimum height=28pt, text centered, draw=black, fill=blue!20},
+    decision/.style  = {diamond, minimum width=84pt, minimum height=28pt, text centered, draw=black, fill=green!20, aspect=1.3},
+    arrow/.style = {thick, ->, >=Stealth}
+]
+
+    % 1. Place the nodes (the boxes)
+    \node (start) [startstop] {Lamp doesn't work};
+    \node (dec1)  [decision, below=of start] {Plugged in?};
+    \node (proc1) [process, right=of dec1] {Plug in lamp};
+    \node (dec2)  [decision, below=of dec1] {Bulb burned out?};
+    \node (proc2) [process, right=of dec2] {Replace bulb};
+    \node (stop)  [startstop, below=of dec2] {Buy new lamp};
+
+    % 2. Draw the arrows connecting the nodes
+    \draw [arrow] (start) -- (dec1);
+    \draw [arrow] (dec1) -- node[anchor=south] {No} (proc1);
+    \draw [arrow] (dec1) -- node[anchor=east] {Yes} (dec2);
+    \draw [arrow] (dec2) -- node[anchor=south] {Yes} (proc2);
+    \draw [arrow] (dec2) -- node[anchor=east] {No} (stop);
+
+\end{tikzpicture}
+
+\end{document}

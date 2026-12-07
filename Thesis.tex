@@ -1,0 +1,40 @@
+\makeatletter
+\def\input@path{{lslm/}}
+\makeatother
+\documentclass[brazilian]{lslmthesis}
+% Use [brazilian] or [english] depending on your needs
+%
+\makeglossaries
+\input{examples/glossary}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% ======================================================================
+% METADATA
+% ======================================================================
+\title{Thesis Title: Subtitle if Applicable}
+\author{Student Name}
+\natureza{Mestre em Engenharia Química} % e.g., Doutor, Mestre, Engenheiro
+\orientador{Prof. Dr. Advisor Name}
+\coorientador{Prof. Dr. Co-advisor Name} % Leave empty {} if none
+
+% Approval Board Metadata
+\dataaprovacao{20 de Novembro de 2026}
+\bancadois{Prof. Dr. Board Member Two}
+\bancatres{Prof. Dr. Board Member Three} % Leave empty {} if none
+
+\local{Florianópolis}
+\data{2026}
+
+\begin{document}
+\pagestyle{empty} % Hides page numbers for pre-textual elements
+
+% ======================================================================
+% PRE-TEXTUAL ELEMENTS (ABNT ORDER)
+% ======================================================================
+\makecover          % 2.1.1 Capa
+\maketitlepage      % 2.2.1.1 Folha de Rosto
+%\makeapproval       % 2.2.1.3 Folha de Aprovação
+
+\input{examples/PT/Thesis}
+
+\end{document}

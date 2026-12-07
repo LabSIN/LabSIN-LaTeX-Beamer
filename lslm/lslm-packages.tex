@@ -1,0 +1,68 @@
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{silence}
+\WarningFilter{tracklang}{No `datatool' support}
+\RequirePackage{babel}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{siunitx}
+\RequirePackage{csquotes}
+\RequirePackage[justification=centering]{caption}
+\RequirePackage{standalone}
+\RequirePackage{bm}
+\RequirePackage{tikz}
+\RequirePackage{float}
+\RequirePackage{pgfplots}
+\RequirePackage{tikz-3dplot}
+\RequirePackage{biblatex}
+\renewcommand*{\mkbibacro}[1]{#1}
+\RequirePackage{chemfig}
+\RequirePackage{xspace}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, calc}
+
+\RequirePackage{listings}
+\lstset{breaklines=true, basicstyle=\ttfamily}
+
+% hyperref must be loaded without options here to prevent Beamer crashes.
+% cleveref must always be loaded AFTER hyperref.
+\RequirePackage{hyperref}
+\RequirePackage{cleveref}
+\RequirePackage{longtable} % Required for the 'long' glossary style
+\RequirePackage[acronym, nonumberlist, nopostdot, style=long, nogroupskip]{glossaries}
+\newglossary[slg]{symbols}{sym}{sbl}{List of Symbols}
+\hypersetup{hidelinks}
+
+\sisetup{per-mode=symbol}
+
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{upgreek}
+%\WarningFilter{chemmacros}{I failed to patch \hyper@refstepcounter}
+\RequirePackage{chemmacros}
+\chemsetup{formula=mhchem}
+% Tell the LaTeX3 engine to suppress the specific "patch-failed" message
+\ExplSyntaxOn
+\msg_redirect_name:nnn { chemmacros } { patch-failed } { none }
+\ExplSyntaxOff
+% Affiliation macros
+\newcommand{\labSIN}{LabSIN\xspace}
+\newcommand{\labMASSA}{LabMASSA\xspace}
+\newcommand{\labSINFull}{Laboratório de transferência de massa\xspace}
+\newcommand{\labMASSAFull}{Laboratório de simulação numérica de sistemas químicos\xspace}
+% \WarningFilter{chemmacros}{I failed to patch}
+\if@isenglish
+    \addto\extrasenglish{%
+        \crefname{reaction}{reaction}{reactions}%
+        \Crefname{reaction}{Reaction}{Reactions}%
+    }
+\else
+    \addto\extrasbrazilian{%
+        \crefname{reaction}{reação}{reações}%
+        \Crefname{reaction}{Reação}{Reações}%
+    }
+\fi
